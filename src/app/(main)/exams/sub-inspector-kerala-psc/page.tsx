@@ -125,7 +125,7 @@ export default function SubInspectorPage() {
         <Typography sx={{ fontWeight: 800, mb: 1 }}>Related Kerala PSC Exams & Academies</Typography>
         <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
           {RELATED.map((item) => (
-            <Button key={item.href} component={Link} href={item.href} variant="outlined" size="small" sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '10px' }}>
+            <Button key={item.href} href={item.href} variant="outlined" size="small" sx={{ textTransform: 'none', fontWeight: 700, borderRadius: '10px' }}>
               {item.label}
             </Button>
           ))}
