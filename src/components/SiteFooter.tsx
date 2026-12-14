@@ -116,6 +116,9 @@ export default function SiteFooter() {
               { label: 'About', href: '/about' },
               { label: 'Features', href: '/features' },
               { label: 'Exams', href: '/exams' },
+              { label: 'Academies', href: '/institutes' },
+              { label: 'Previous Papers', href: '/previous-papers' },
+              { label: 'Current Affairs', href: '/current-affairs' },
               { label: 'Directory', href: '/directory' },
               { label: 'Contact', href: '/contact' },
             ].map((item) => (

@@ -74,22 +74,22 @@ const features = [
 ];
 
 const exams = [
-  { name: 'Assistant / LD Clerk · 5 Dec', href: '/exams/assistant-ld-clerk-main-2026' },
+  { name: 'Sub Inspector (SI)', href: '/exams/sub-inspector-kerala-psc' },
+  { name: 'Civil Police Officer (CPO)', href: '/exams/civil-police-officer-cpo' },
+  { name: 'Beat Forest Officer (BFO)', href: '/exams/beat-forest-officer' },
+  { name: 'Civil Excise Officer', href: '/exams/civil-excise-officer' },
   { name: 'University Assistant', href: '/exams/university-assistant' },
-  { name: 'LD Typist · 11 Dec', href: '/exams/ld-typist' },
-  { name: 'VFA · 17 & 31 Oct', href: '/exams/village-field-assistant' },
-  { name: 'LDC', href: '/exams/kerala-psc-ldc-online-test' },
-  { name: 'LGS', href: '/exams/kerala-psc-lgs-online-test' },
+  { name: 'Assistant / LD Clerk', href: '/exams/assistant-ld-clerk-main-2026' },
+  { name: 'Village Field Assistant (VFA)', href: '/exams/village-field-assistant' },
+  { name: 'LDC Mock Test', href: '/exams/kerala-psc-ldc-online-test' },
+  { name: 'LGS Mock Test', href: '/exams/kerala-psc-lgs-online-test' },
   { name: 'Company Board LGS', href: '/exams/company-board-lgs' },
-  { name: 'Degree Level', href: '/exams/kerala-psc-degree-level-online-test' },
-  { name: 'VEO', href: '/exams/veo' },
-  { name: 'LD Typist', href: '/exams/ld-typist' },
-  { name: 'LP/UP Teacher', href: '/exams/lp-teacher' },
-  { name: 'Police Constable', href: '/exams/police-constable' },
-  { name: 'Fire & Rescue', href: '/exams/fire-and-rescue' },
-  { name: 'PSC Secretariat', href: '/exams/secretariat-assistant' },
-  { name: 'KPSC Clerk', href: '/exams/clerk' },
-  { name: 'Water Authority', href: '/exams/water-authority' }
+  { name: 'Degree Level Prelims', href: '/exams/kerala-psc-degree-level-online-test' },
+  { name: 'Fire & Rescue Officer', href: '/exams/fire-and-rescue' },
+  { name: 'KSEB Electricity Worker', href: '/exams/kseb-electricity-worker' },
+  { name: 'KSRTC Conductor', href: '/exams/ksrtc-conductor' },
+  { name: 'PSC Coaching Academies', href: '/institutes' },
+  { name: 'All Kerala PSC Exams', href: '/exams' },
 ];
 
 
