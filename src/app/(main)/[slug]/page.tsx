@@ -20,6 +20,18 @@ const LOCATIONS: Record<string, string> = {
   neyyattinkara: 'Neyyattinkara',
   kollam: 'Kollam',
   pathanamthitta: 'Pathanamthitta',
+  alappuzha: 'Alappuzha',
+  kottayam: 'Kottayam',
+  idukki: 'Idukki',
+  ernakulam: 'Ernakulam',
+  kochi: 'Kochi',
+  thrissur: 'Thrissur',
+  palakkad: 'Palakkad',
+  malappuram: 'Malappuram',
+  kozhikode: 'Kozhikode',
+  wayanad: 'Wayanad',
+  kannur: 'Kannur',
+  kasaragod: 'Kasaragod',
   kera: 'Kerala', // Support kera/kerala
   kerala: 'Kerala',
 };
@@ -62,7 +74,11 @@ const EXAMS: Record<string, ExamInfo> = {
   'junior-lab-assistant': { name: 'Junior Lab Assistant', formalName: 'Junior Lab Assistant (Cat 733/2025)', duration: 90, qCount: 100 },
   'motor-mechanic': { name: 'Motor Mechanic', formalName: 'Motor Mechanic (Cat 630/2025)', duration: 90, qCount: 100 },
   'panchayat-secretary': { name: 'Panchayat Secretary', formalName: 'Panchayat Secretary', duration: 75, qCount: 100 },
-  'general-psc': { name: 'General PSC', formalName: 'General PSC (2025)', duration: 75, qCount: 100 },
+  'kseb-electricity-worker': { name: 'KSEB Electricity Worker', formalName: 'Kerala PSC KSEB Electricity Worker (Mazdoor)', duration: 90, qCount: 100 },
+  'ksrtc-conductor': { name: 'KSRTC Conductor', formalName: 'Kerala PSC KSRTC Conductor', duration: 75, qCount: 100 },
+  'sub-inspector': { name: 'Sub Inspector (SI)', formalName: 'Kerala PSC Sub Inspector of Police (SI)', duration: 75, qCount: 100 },
+  'cpo': { name: 'Civil Police Officer (CPO)', formalName: 'Kerala PSC Civil Police Officer (CPO)', duration: 75, qCount: 100 },
+  'general-psc': { name: 'General PSC', formalName: 'General PSC (2026–2027)', duration: 75, qCount: 100 },
 };
 
 function parseSlug(slug: string) {
