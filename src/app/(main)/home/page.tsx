@@ -333,6 +333,53 @@ export default function HomePage() {
             district={profile?.district}
           />
         </Box>
+
+        {/* Trending Upcoming 2027 Exams Quick-Access */}
+        <Paper
+          elevation={0}
+          sx={{
+            mb: 3,
+            p: 2,
+            borderRadius: '18px',
+            border: '1px solid',
+            borderColor: 'divider',
+            bgcolor: 'background.paper',
+          }}
+        >
+          <Stack direction="row" alignItems="center" justifyContent="space-between" sx={{ mb: 1.25 }}>
+            <Typography variant="subtitle2" sx={{ fontWeight: 800, fontSize: '0.82rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#2E8B57' }}>
+              Trending Upcoming Exams (2027)
+            </Typography>
+            <Button size="small" onClick={() => router.push('/exams')} sx={{ textTransform: 'none', fontWeight: 800, fontSize: '0.78rem', color: '#2E8B57' }}>
+              View all →
+            </Button>
+          </Stack>
+          <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+            {[
+              { label: 'University Assistant', href: '/exams/university-assistant' },
+              { label: 'Sub Inspector (SI)', href: '/exams/sub-inspector-kerala-psc' },
+              { label: 'Civil Police Officer (CPO)', href: '/exams/civil-police-officer-cpo' },
+              { label: 'Beat Forest Officer (BFO)', href: '/exams/beat-forest-officer' },
+              { label: 'Civil Excise Officer', href: '/exams/civil-excise-officer' },
+              { label: 'Company Board LGS', href: '/exams/company-board-lgs' },
+            ].map((item) => (
+              <Chip
+                key={item.href}
+                label={item.label}
+                clickable
+                onClick={() => router.push(item.href)}
+                size="small"
+                sx={{
+                  fontWeight: 700,
+                  fontSize: '0.78rem',
+                  borderRadius: '10px',
+                  bgcolor: 'action.hover',
+                  '&:hover': { bgcolor: 'rgba(27, 107, 58, 0.14)', color: '#1B6B3A' },
+                }}
+              />
+            ))}
+          </Stack>
+        </Paper>
       </motion.div>
 
       <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.07, duration: 0.45 }}>

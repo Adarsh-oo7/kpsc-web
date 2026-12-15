@@ -51,23 +51,28 @@ interface ExamCountdownBannerProps {
 }
 
 const defaultDates: Record<string, string> = {
-  'Company Board LGS': '2026-07-18',
-  'Last Grade Servant': '2026-08-01',
-  LGS: '2026-08-01',
-  'Lower Division Clerk': '2026-08-15',
-  LDC: '2026-08-15',
-  'Village Field Assistant': '2026-09-19',
-  VFA: '2026-09-19',
-  'KSEB Electricity Worker': '2026-09-05',
-  'Fire & Rescue Officer': '2026-09-26',
-  Fireman: '2026-09-26',
-  'KSRTC Conductor': '2026-10-03',
-  'Degree Level': '2026-10-10',
-  'University LGS': '2026-10-24',
-  'Secretariat Assistant': '2026-11-07',
-  'Sub Inspector of Police': '2026-11-21',
-  'SI Police': '2026-11-21',
-  'Civil Excise Officer': '2026-12-05',
+  'University Assistant': '2027-02-20',
+  'Sub Inspector of Police': '2027-03-13',
+  'SI Police': '2027-03-13',
+  'Civil Police Officer': '2027-04-10',
+  'Police Constable': '2027-04-10',
+  CPO: '2027-04-10',
+  'Beat Forest Officer': '2027-04-24',
+  'Civil Excise Officer': '2027-05-08',
+  'Fire & Rescue Officer': '2027-05-22',
+  Fireman: '2027-05-22',
+  'Company Board LGS': '2027-06-12',
+  'Last Grade Servant': '2027-07-10',
+  LGS: '2027-07-10',
+  'Lower Division Clerk': '2027-07-24',
+  LDC: '2027-07-24',
+  'Degree Level': '2027-08-07',
+  'Secretariat Assistant': '2027-08-21',
+  'Village Field Assistant': '2027-09-18',
+  VFA: '2027-09-18',
+  'KSEB Electricity Worker': '2027-06-26',
+  'KSRTC Conductor': '2027-07-03',
+  'University LGS': '2027-08-14',
 };
 
 const defaultCategoryNumbers: Record<string, string> = {
@@ -76,8 +81,8 @@ const defaultCategoryNumbers: Record<string, string> = {
   LGS: 'Cat. No. 701/2024',
   'Lower Division Clerk': 'Cat. No. 501/2023',
   LDC: 'Cat. No. 501/2023',
-  'Village Field Assistant': 'Cat. No. 571/2025',
-  VFA: 'Cat. No. 571/2025',
+  'Village Field Assistant': 'Cat. No. 571/2023 (Next Cycle)',
+  VFA: 'Cat. No. 571/2023 (Next Cycle)',
   'KSEB Electricity Worker': 'Cat. No. 612/2023',
   'Fire & Rescue Officer': 'Cat. No. 330/2024',
   'KSRTC Conductor': 'Cat. No. 410/2024',
@@ -97,20 +102,22 @@ function lookupByName(table: Record<string, string>, name?: string) {
 }
 
 function resolveExamDate(raw?: string | null, name?: string, slug?: string, district?: string | null) {
-  if (isVfaExam({ name, slug })) {
-    return parseExamDate(resolveVfaExamDate(district)) || parseExamDate('2026-09-19')!;
-  }
-  const fromApi = parseExamDate(raw) || parseExamDate(approxExamDate({ name, slug, expected_exam_date: raw }, district));
   const now = new Date();
   now.setHours(0, 0, 0, 0);
+  if (isVfaExam({ name, slug })) {
+    const vfaDate = parseExamDate(resolveVfaExamDate(district));
+    if (vfaDate && vfaDate >= now) return vfaDate;
+    return parseExamDate('2027-09-18')!;
+  }
+  const fromApi = parseExamDate(raw) || parseExamDate(approxExamDate({ name, slug, expected_exam_date: raw }, district));
   if (fromApi && fromApi >= now) return fromApi;
-  const fallback = parseExamDate(lookupByName(defaultDates, name) || '2026-08-15');
+  const fallback = parseExamDate(lookupByName(defaultDates, name) || '2027-03-13');
   if (fallback && fallback >= now) return fallback;
   if (fallback) {
     fallback.setFullYear(now.getFullYear() + 1);
     return fallback;
   }
-  return new Date(now.getFullYear(), 7, 15);
+  return new Date(now.getFullYear() + 1, 2, 13);
 }
 
 export default function ExamCountdownBanner({
@@ -127,15 +134,20 @@ export default function ExamCountdownBanner({
   const targetDateStr = targetDate.toISOString();
   const catNumber = primaryExam?.category_number || lookupByName(defaultCategoryNumbers, examName) || 'Kerala PSC';
   const districtName = vfaDistrictName(district);
+  const vfa2026Expired = vfaExam && (parseExamDate(resolveVfaExamDate(district))?.getTime() ?? 0) < new Date().setHours(0, 0, 0, 0);
   const dateCaption = vfaExam
-    ? districtName
-      ? `Your VFA exam date (${districtName})`
-      : 'VFA exam dates (district-wise)'
+    ? vfa2026Expired
+      ? 'Next expected VFA cycle'
+      : districtName
+        ? `Your VFA exam date (${districtName})`
+        : 'VFA exam dates (district-wise)'
     : 'Approximate exam date';
   const dateValue = vfaExam
-    ? districtName
-      ? vfaPhaseForDistrict(district)?.label || formatVfaCatalogDate(district)
-      : VFA_DATE_SUMMARY_LONG
+    ? vfa2026Expired
+      ? 'Expected 2027 Cycle (2026 exams concluded)'
+      : districtName
+        ? vfaPhaseForDistrict(district)?.label || formatVfaCatalogDate(district)
+        : VFA_DATE_SUMMARY_LONG
     : null;
 
   const [mounted, setMounted] = useState(false);
@@ -279,13 +291,15 @@ export default function ExamCountdownBanner({
                 <strong>
                   {mounted
                     ? dateValue || targetDate.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' })
-                    : 'Upcoming 2026 session'}
+                    : 'Upcoming 2027 session'}
                 </strong>
                 <Typography component="span" sx={{ display: 'block', mt: 0.4, fontSize: '0.75rem', color: 'text.secondary' }}>
                   {vfaExam
-                    ? districtName
-                      ? 'Kerala PSC is conducting VFA on three Saturdays. This countdown uses your profile district.'
-                      : 'Set your district in Profile to see the exact Saturday for your centre. Countdown currently follows the next VFA batch.'
+                    ? vfa2026Expired
+                      ? 'The Sep/Oct 2026 VFA exams have concluded. Keep practicing for the next cycle or click "Change exam" above to switch to upcoming 2027 exams (SI, CPO, University Assistant, LDC, LGS).'
+                      : districtName
+                        ? 'Kerala PSC is conducting VFA on three Saturdays. This countdown uses your profile district.'
+                        : 'Set your district in Profile to see the exact Saturday for your centre. Countdown currently follows the next VFA batch.'
                     : 'PSC can shift the official date. This countdown follows the latest expected schedule for this exam.'}
                 </Typography>
               </Typography>
