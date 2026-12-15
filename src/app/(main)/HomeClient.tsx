@@ -43,8 +43,8 @@ const features = [
   },
   {
     icon: <AssignmentIcon />,
-    title: 'Real Exam Mock Tests',
-    desc: 'Timed LDC, LGS & Degree-level exams with real pressure simulation',
+    title: 'Official Syllabus Practice',
+    desc: 'Subject-wise and topic-wise practice aligned with Kerala PSC syllabi',
     color: '#7C3AED',
   },
   {
@@ -102,7 +102,7 @@ const testimonials = [
 const faqItems = [
   {
     q: 'Does KPSC Master support offline coaching centers in Attingal and Thiruvananthapuram?',
-    a: 'Yes! KPSC Master is an in-house product of Digital Product Solutions and features a dedicated Institute Portal. Over 140+ coaching institutes across Kerala, including Attingal and Thiruvananthapuram, use our custom subdomains and branded portals to manage syllabus trackers, fee collection, student attendance, and mock tests.'
+    a: 'Yes! KPSC Master is developed by Digital Product Solutions and features a dedicated Institute Portal. Coaching institutes across Kerala use our portals to manage syllabus trackers, fee collection, student attendance, and batch mock tests.'
   },
   {
     q: 'Is the Daily Smart Quiz available in both Malayalam and English?',
@@ -307,7 +307,7 @@ export default function HomeClient() {
                     }}
                   >
                     <Chip
-                      label="🇮🇳 #1 Kerala PSC Platform"
+                      label="Kerala PSC Preparation Platform"
                       sx={{
                         background: 'rgba(27,107,58,0.12)',
                         border: '1px solid rgba(46,139,87,0.25)',
@@ -430,7 +430,7 @@ export default function HomeClient() {
                       whiteSpace: 'nowrap', // 👈 prevents breaking
                     }}
                   >
-                    Start Free — No Signup
+                    Create Free Account
                   </Button>
 
                   <Button
@@ -477,9 +477,9 @@ export default function HomeClient() {
                     mx: 'auto',
                   }}
                 >
-                  <StatCounter end="47,000+" label="Students" />
-                  <StatCounter end="140+" label="Institutes" />
-                  <StatCounter end="12 Lakh" label="Solved today" />
+                  <StatCounter end="14 Districts" label="Kerala-wide" />
+                  <StatCounter end="Bilingual" label="Malayalam & English" />
+                  <StatCounter end="Official" label="Syllabus-Aligned" />
                 </Box>
               </motion.div>
             </Box>
@@ -509,17 +509,184 @@ export default function HomeClient() {
           </Box>
         </Box>
 
-        {/* Live ticker */}
-        <Box
-          sx={{
-            width: '100%',
-            minWidth: 0,
-            overflow: 'hidden',
-            mt: 3, // 👈 THIS FIXES THE GAP
-          }}
-        >
-          <TickerStrip />
-        </Box>
+        {/* Official Exam Discovery Hub (Sections A–E) */}
+        <Container maxWidth="lg" sx={{ mt: 5 }}>
+          <Stack spacing={3}>
+            {/* A. Upcoming Examinations */}
+            <Box sx={{ p: { xs: 2.5, md: 3 }, borderRadius: '20px', bgcolor: 'surface.card', border: '1px solid', borderColor: 'divider' }}>
+              <Typography variant="h2" sx={{ fontFamily: "'Cabinet Grotesk'", fontWeight: 900, fontSize: { xs: '1.25rem', md: '1.5rem' }, mb: 0.5 }}>
+                A. Upcoming Examinations (Official Programme)
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                Verified upcoming main exams from Kerala PSC finalized programmes. Official syllabus &amp; ticket notices only — verified full-length mock pools are not enabled until audited.
+              </Typography>
+              <Grid container spacing={2}>
+                {[
+                  {
+                    cat: '382/2025',
+                    title: 'Junior Assistant / Clerk Main',
+                    meta: '19 Dec 2026 • 10:30 IST • 90 min • 100 marks (KSFE/KSEB combined)',
+                    note: 'Separate from Dec 5 exams (383/2025, 463/2025, 573/2025).',
+                    href: 'https://keralapsc.gov.in/sites/default/files/2026-10/after_confirmation_december.pdf#page=13',
+                    cta: 'Official Programme PDF',
+                    external: true,
+                  },
+                  {
+                    cat: '448/2025',
+                    title: 'Sub Inspector of Police (SI) Main',
+                    meta: '23 Jan 2027 • 10:30 IST • 90 min • 100 marks (Open Market)',
+                    note: 'Tickets from 8 Jan 2027. Historical SI 109/2025/M archived separately.',
+                    href: '/exams/sub-inspector-kerala-psc',
+                    cta: 'SI Syllabus & Practice',
+                    external: false,
+                  },
+                  {
+                    cat: '090/2026',
+                    title: 'Junior Clerk (General) — Apex Co-op',
+                    meta: '27 Jan 2027 • 07:00 IST • 90 min • 100 marks (English OMR)',
+                    note: 'Tickets from 12 Jan 2027. Distinct from LDC.',
+                    href: 'https://keralapsc.gov.in/sites/default/files/2026-12/after_confirmation_january_0.pdf#page=4',
+                    cta: 'Official Programme PDF',
+                    external: true,
+                  },
+                  {
+                    cat: '047/2026',
+                    title: 'Station Officer (Trainee) — Fire & Rescue',
+                    meta: '20 Jan 2027 • 07:00 IST • Tickets from 5 Jan 2027',
+                    note: 'Distinct from Fire & Rescue Officer (Driver) 196/2026.',
+                    href: 'https://keralapsc.gov.in/sites/default/files/2026-12/after_confirmation_january_0.pdf',
+                    cta: 'Official Programme PDF',
+                    external: true,
+                  },
+                ].map((ex) => (
+                  <Grid size={{ xs: 12, md: 6 }} key={ex.cat}>
+                    <Box sx={{ p: 2, borderRadius: '14px', border: '1px solid', borderColor: 'divider', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                      <Box>
+                        <Chip label={`Cat. No. ${ex.cat}`} size="small" sx={{ fontWeight: 800, mb: 1, bgcolor: 'rgba(27,107,58,0.12)', color: '#2E8B57' }} />
+                        <Typography sx={{ fontWeight: 800, fontSize: '1rem', mb: 0.5 }}>{ex.title}</Typography>
+                        <Typography variant="caption" sx={{ display: 'block', color: 'text.primary', fontWeight: 600, mb: 0.5 }}>{ex.meta}</Typography>
+                        <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>{ex.note}</Typography>
+                      </Box>
+                      <Button
+                        size="small"
+                        variant="outlined"
+                        href={ex.href}
+                        target={ex.external ? '_blank' : undefined}
+                        rel={ex.external ? 'noopener noreferrer' : undefined}
+                        sx={{ alignSelf: 'flex-start', textTransform: 'none', fontWeight: 700, borderRadius: '8px' }}
+                      >
+                        {ex.cta} →
+                      </Button>
+                    </Box>
+                  </Grid>
+                ))}
+              </Grid>
+            </Box>
+
+            {/* B. Currently Open Recruitment (Auto-expiring by local deadline) */}
+            <Box sx={{ p: { xs: 2.5, md: 3 }, borderRadius: '20px', bgcolor: 'surface.card', border: '1px solid', borderColor: 'divider' }}>
+              <Typography variant="h2" sx={{ fontFamily: "'Cabinet Grotesk'", fontWeight: 900, fontSize: { xs: '1.25rem', md: '1.5rem' }, mb: 0.5 }}>
+                B. Currently Open Recruitment (Check Eligibility Before Applying)
+              </Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+                Cards automatically mark closed after their local IST application deadline.
+              </Typography>
+              <Grid container spacing={2}>
+                {[
+                  {
+                    cat: '182/2026',
+                    title: 'L.D Clerk — Travancore Sugars & Chemicals Ltd',
+                    deadlineIso: '2026-12-16T23:59:59+05:30',
+                    deadlineLabel: 'Closes 16 Dec 2026',
+                    detail: 'Direct recruitment • 3 vacancies • Plus Two + 6-month DCA. Distinct from 503/2023 & Dec 19 Main.',
+                    pdf: 'https://keralapsc.gov.in/sites/default/files/2026-11/noti-182-26.pdf',
+                  },
+                  {
+                    cat: '196/2026',
+                    title: 'Fire and Rescue Officer (Driver)(Trainee)',
+                    deadlineIso: '2026-12-30T23:59:59+05:30',
+                    deadlineLabel: 'Closes 30 Dec 2026',
+                    detail: 'Plus Two + heavy vehicle licence/badge & physical criteria. Women & differently abled not eligible per notification.',
+                    pdf: 'https://keralapsc.gov.in/sites/default/files/2026-11/noti-196-2026.pdf',
+                  },
+                  {
+                    cat: '215–220/2026',
+                    title: 'Beat Forest Officer (Restricted First NCA)',
+                    deadlineIso: '2026-12-30T23:59:59+05:30',
+                    deadlineLabel: 'Closes 30 Dec 2026',
+                    detail: 'District & community restricted only: 215 SC, 216 ST, 217 Muslim, 218 Hindu Nadar, 219 E/B/T, 220 Viswakarma.',
+                    pdf: 'https://keralapsc.gov.in/sites/default/files/2026-11/noti-215-220-26.pdf',
+                  },
+                ].map((rec) => {
+                  const isExpired = Date.now() > new Date(rec.deadlineIso).getTime();
+                  return (
+                    <Grid size={{ xs: 12, md: 4 }} key={rec.cat}>
+                      <Box sx={{ p: 2, borderRadius: '14px', border: '1px solid', borderColor: 'divider', height: '100%', opacity: isExpired ? 0.65 : 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                        <Box>
+                          <Stack direction="row" spacing={1} sx={{ mb: 1 }}>
+                            <Chip label={`Cat. ${rec.cat}`} size="small" sx={{ fontWeight: 800 }} />
+                            <Chip label={isExpired ? 'Closed' : rec.deadlineLabel} size="small" color={isExpired ? 'default' : 'warning'} sx={{ fontWeight: 800 }} />
+                          </Stack>
+                          <Typography sx={{ fontWeight: 800, fontSize: '0.95rem', mb: 0.5 }}>{rec.title}</Typography>
+                          <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>{rec.detail}</Typography>
+                        </Box>
+                        <Button size="small" variant="outlined" href={rec.pdf} target="_blank" rel="noopener noreferrer" sx={{ alignSelf: 'flex-start', textTransform: 'none', fontWeight: 700, borderRadius: '8px' }}>
+                          Official Notification PDF →
+                        </Button>
+                      </Box>
+                    </Grid>
+                  );
+                })}
+              </Grid>
+            </Box>
+
+            {/* C, D, E Quick Discovery Links */}
+            <Grid container spacing={2}>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Box sx={{ p: 2.5, borderRadius: '18px', bgcolor: 'surface.card', border: '1px solid', borderColor: 'divider', height: '100%' }}>
+                  <Typography sx={{ fontWeight: 800, mb: 0.5 }}>C. Search-Interest Preparation</Typography>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
+                    Evergreen &amp; historical prep hubs (verified-mock-unavailable notices apply where pools are unaudited).
+                  </Typography>
+                  <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+                    <Button size="small" variant="outlined" href="/exams/kerala-psc-ldc-online-test" sx={{ textTransform: 'none', fontWeight: 700 }}>LDC Prep</Button>
+                    <Button size="small" variant="outlined" href="/exams/kerala-psc-lgs-online-test" sx={{ textTransform: 'none', fontWeight: 700 }}>LGS Prep</Button>
+                    <Button size="small" variant="outlined" href="/exams/kerala-psc-degree-level-online-test" sx={{ textTransform: 'none', fontWeight: 700 }}>Degree Level</Button>
+                    <Button size="small" variant="outlined" href="/exams/ksrtc-conductor" sx={{ textTransform: 'none', fontWeight: 700 }}>KSRTC Notice</Button>
+                    <Button size="small" variant="outlined" href="/exams/village-field-assistant" sx={{ textTransform: 'none', fontWeight: 700 }}>VFA 571/2025</Button>
+                  </Stack>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Box sx={{ p: 2.5, borderRadius: '18px', bgcolor: 'surface.card', border: '1px solid', borderColor: 'divider', height: '100%' }}>
+                  <Typography sx={{ fontWeight: 800, mb: 0.5 }}>D. Previous Question Papers</Typography>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
+                    Browse historical Kerala PSC exams and practice past questions by category.
+                  </Typography>
+                  <Button size="small" variant="contained" href="/previous-papers" sx={{ textTransform: 'none', fontWeight: 800, bgcolor: '#1B6B3A' }}>
+                    Open Previous Papers →
+                  </Button>
+                </Box>
+              </Grid>
+              <Grid size={{ xs: 12, md: 4 }}>
+                <Box sx={{ p: 2.5, borderRadius: '18px', bgcolor: 'surface.card', border: '1px solid', borderColor: 'divider', height: '100%' }}>
+                  <Typography sx={{ fontWeight: 800, mb: 0.5 }}>E. Subject &amp; Topic-Wise Practice</Typography>
+                  <Typography variant="caption" color="text.secondary" sx={{ display: 'block', mb: 1.5 }}>
+                    Practice Maths, English, Malayalam, Constitution, History, Science, and Current Affairs.
+                  </Typography>
+                  <Stack direction="row" spacing={1}>
+                    <Button size="small" variant="contained" href="/topics" sx={{ textTransform: 'none', fontWeight: 800, bgcolor: '#1B6B3A' }}>
+                      All Topics
+                    </Button>
+                    <Button size="small" variant="outlined" href="/quiz" sx={{ textTransform: 'none', fontWeight: 700 }}>
+                      Quick Quiz
+                    </Button>
+                  </Stack>
+                </Box>
+              </Grid>
+            </Grid>
+          </Stack>
+        </Container>
       </Box>
 
       {/* ===== FEATURES GRID ===== */}
@@ -1005,8 +1172,8 @@ export default function HomeClient() {
                       <LocationOnOutlinedIcon fontSize="small" />
                     </Box>
                     <Box>
-                      <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>Location</Typography>
-                      <Typography sx={{ fontSize: '0.9rem', color: 'text.primary', fontWeight: 700 }}>Attingal, Thiruvananthapuram, Kerala, India</Typography>
+                      <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>Service Region</Typography>
+                      <Typography sx={{ fontSize: '0.9rem', color: 'text.primary', fontWeight: 700 }}>Kerala, India</Typography>
                     </Box>
 
                   </Box>

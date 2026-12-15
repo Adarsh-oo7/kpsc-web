@@ -4,14 +4,15 @@ import type { Metadata } from 'next';
 import TestimonialsClient from './TestimonialsClient';
 
 export const metadata: Metadata = {
-  title: 'Student Testimonials — Real Kerala PSC Success Stories',
+  title: 'Student Testimonials — Kerala PSC Preparation Stories',
   description:
-    'Read real testimonials from 47,000+ Kerala PSC aspirants who cleared LDC, LGS, Degree Level, and other exams using KPSC Master. Ranked toppers share their preparation journey.',
-  keywords: ['kerala psc testimonials', 'psc student reviews', 'kpsc master success stories', 'kerala psc topper'],
+    'Read preparation stories from Kerala PSC aspirants using KPSC Master for LDC, LGS, and Degree Level practice.',
+  keywords: ['kerala psc testimonials', 'psc student reviews', 'kpsc master stories', 'kerala psc preparation'],
   alternates: { canonical: '/testimonials' },
+  robots: { index: false, follow: true },
   openGraph: {
-    title: 'Student Testimonials — Real Kerala PSC Success Stories',
-    description: 'Real students, real results. Hear from toppers who cleared Kerala PSC using KPSC Master.',
+    title: 'Student Testimonials — Kerala PSC Preparation Stories',
+    description: 'Preparation stories from Kerala PSC aspirants using KPSC Master.',
     url: 'https://www.kpscmaster.in/testimonials',
   },
 };

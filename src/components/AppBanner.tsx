@@ -1,5 +1,7 @@
 "use client";
 
+import React from "react";
+import { useRouter } from "next/navigation";
 import { LaptopChromebook } from "@mui/icons-material";
 import PhoneAndroidIcon from "@mui/icons-material/PhoneAndroid";
 
@@ -17,6 +19,7 @@ const btnBase: React.CSSProperties = {
 };
 
 export default function AppBanner() {
+    const router = useRouter();
     return (
         <>
             <style>{`
@@ -46,14 +49,15 @@ export default function AppBanner() {
                         </div>
                         <div className="flex flex-col gap-1.5">
                             <p className="text-white font-bold leading-tight" style={{ fontSize: 14 }}>
-                                Download our App to know more
+                                Practice Online on Any Device
                             </p>
                             <button
-                                style={{ ...btnBase, alignSelf: "flex-start", fontSize: 12, padding: "4px 16px" }}
+                                onClick={() => router.push('/exams')}
+                                style={{ ...btnBase, alignSelf: "flex-start", fontSize: 12, padding: "4px 16px", cursor: "pointer" }}
                                 onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#1a2447"; }}
                                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#fff"; }}
                             >
-                                Download Now
+                                Explore Exams
                             </button>
                         </div>
                     </div>
@@ -68,7 +72,8 @@ export default function AppBanner() {
                                 Join Our Website
                             </p>
                             <button
-                                style={{ ...btnBase, alignSelf: "flex-start", fontSize: 12, padding: "4px 16px" }}
+                                onClick={() => router.push('/register')}
+                                style={{ ...btnBase, alignSelf: "flex-start", fontSize: 12, padding: "4px 16px", cursor: "pointer" }}
                                 onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#07881f"; }}
                                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#fff"; }}
                             >
@@ -100,14 +105,15 @@ export default function AppBanner() {
                         </div>
                         <div className="flex flex-col gap-2">
                             <p className="text-white font-bold text-[18px] leading-tight whitespace-nowrap">
-                                Download our App to know more
+                                Practice Online on Any Device
                             </p>
                             <button
-                                style={{ ...btnBase, alignSelf: "flex-start" }}
+                                onClick={() => router.push('/exams')}
+                                style={{ ...btnBase, alignSelf: "flex-start", cursor: "pointer" }}
                                 onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#1a2447"; }}
                                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#fff"; }}
                             >
-                                Download Now
+                                Explore Exams
                             </button>
                         </div>
                     </div>
@@ -122,7 +128,8 @@ export default function AppBanner() {
                                 Join Our Website
                             </p>
                             <button
-                                style={{ ...btnBase, alignSelf: "flex-end" }}
+                                onClick={() => router.push('/register')}
+                                style={{ ...btnBase, alignSelf: "flex-end", cursor: "pointer" }}
                                 onMouseEnter={e => { e.currentTarget.style.background = "#fff"; e.currentTarget.style.color = "#07881f"; }}
                                 onMouseLeave={e => { e.currentTarget.style.background = "transparent"; e.currentTarget.style.color = "#fff"; }}
                             >

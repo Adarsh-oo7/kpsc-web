@@ -39,6 +39,7 @@ export default function BlogIndexClient() {
           />
           <Typography
             variant="h2"
+            component="h1"
             sx={{
               fontFamily: "'Cabinet Grotesk', sans-serif",
               fontWeight: 900,

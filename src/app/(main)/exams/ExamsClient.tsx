@@ -350,6 +350,7 @@ export default function ExamsClient() {
                 Kerala PSC mock papers
               </Typography>
               <Typography
+                component="h1"
                 sx={{
                   fontFamily: "'Cabinet Grotesk', sans-serif",
                   fontWeight: 900,

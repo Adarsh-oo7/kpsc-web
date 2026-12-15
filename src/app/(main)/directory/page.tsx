@@ -84,6 +84,7 @@ export default function DirectoryPage() {
       <Box sx={{ mb: 5, textAlign: 'center' }}>
         <Typography
           variant="h3"
+          component="h1"
           sx={{
             fontFamily: "'Cabinet Grotesk', sans-serif",
             fontWeight: 900,

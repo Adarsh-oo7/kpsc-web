@@ -1,13 +1,22 @@
 'use client';
 
-import { Container, Box, Typography, Grid, TextField, Button, Stack, Chip } from '@mui/material';
+import { useState } from 'react';
+import { Container, Box, Typography, Grid, TextField, Button, Stack, Chip, Alert } from '@mui/material';
 import { motion } from 'framer-motion';
 
 export default function ContactClient() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [draftOpened, setDraftOpened] = useState(false);
+
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    alert('Thank you! Your message has been sent successfully. We will contact you soon.');
-    (e.target as HTMLFormElement).reset();
+    const mailSubject = encodeURIComponent(subject || 'KPSC Master Support Inquiry');
+    const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+    window.location.href = `mailto:support@kpscmaster.in?subject=${mailSubject}&body=${mailBody}`;
+    setDraftOpened(true);
   };
 
   return (
@@ -33,6 +42,7 @@ export default function ContactClient() {
           />
           <Typography
             variant="h2"
+            component="h1"
             sx={{
               fontFamily: "'Cabinet Grotesk', sans-serif",
               fontWeight: 900,
@@ -97,7 +107,7 @@ export default function ContactClient() {
                     </Box>
                     <Box>
                       <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>Email Support</Typography>
-                      <Typography sx={{ fontSize: '0.9rem', color: 'text.primary', fontWeight: 700 }}>support@kpscmaster.com</Typography>
+                      <Typography component="a" href="mailto:support@kpscmaster.in" sx={{ fontSize: '0.9rem', color: 'text.primary', fontWeight: 700, textDecoration: 'none' }}>support@kpscmaster.in</Typography>
                     </Box>
                   </Box>
 
@@ -116,8 +126,8 @@ export default function ContactClient() {
                       📍
                     </Box>
                     <Box>
-                      <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>Headquarters</Typography>
-                      <Typography sx={{ fontSize: '0.9rem', color: 'text.primary', fontWeight: 700 }}>Kochi, Kerala, India</Typography>
+                      <Typography sx={{ fontSize: '0.75rem', color: 'text.secondary', fontWeight: 600 }}>Service Region</Typography>
+                      <Typography sx={{ fontSize: '0.9rem', color: 'text.primary', fontWeight: 700 }}>Kerala, India</Typography>
                     </Box>
                   </Box>
                 </Stack>
@@ -147,8 +157,13 @@ export default function ContactClient() {
               }}
             >
               <Typography sx={{ fontFamily: "'Cabinet Grotesk'", fontWeight: 800, fontSize: '1.25rem', color: 'text.primary', mb: 3 }}>
-                Send us a Message
+                Prepare an Email Draft
               </Typography>
+              {draftOpened && (
+                <Alert severity="info" sx={{ mb: 2.5, borderRadius: '12px' }}>
+                  Your default email app should open with a pre-filled draft to <strong>support@kpscmaster.in</strong>. Please send the email from your mail client, or message us on WhatsApp at +91 94003 55155.
+                </Alert>
+              )}
               <form onSubmit={handleSubmit}>
                 <Grid container spacing={2.5}>
                   <Grid size={{ xs: 12, sm: 6 }}>
@@ -156,6 +171,8 @@ export default function ContactClient() {
                       required
                       fullWidth
                       label="Your Name"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
                       variant="outlined"
                       sx={{ '& .MuiOutlinedInput-root': { borderRadius: '10px' } }}
                     />
@@ -166,6 +183,8 @@ export default function ContactClient() {
                       fullWidth
                       type="email"
                       label="Email Address"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
                       variant="outlined"
                       sx={{ '& .MuiOutlinedInput-root': { borderRadius: '10px' } }}
                     />
@@ -175,6 +194,8 @@ export default function ContactClient() {
                       required
                       fullWidth
                       label="Subject"
+                      value={subject}
+                      onChange={(e) => setSubject(e.target.value)}
                       variant="outlined"
                       sx={{ '& .MuiOutlinedInput-root': { borderRadius: '10px' } }}
                     />
@@ -186,6 +207,8 @@ export default function ContactClient() {
                       multiline
                       rows={5}
                       label="Your Message"
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
                       variant="outlined"
                       sx={{ '& .MuiOutlinedInput-root': { borderRadius: '10px' } }}
                     />
@@ -204,7 +227,7 @@ export default function ContactClient() {
                         boxShadow: '0 4px 15px rgba(27,107,58,0.2)'
                       }}
                     >
-                      Send Message
+                      Open Email Draft
                     </Button>
                   </Grid>
                 </Grid>

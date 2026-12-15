@@ -206,16 +206,14 @@ export default function KsrtcConductorPage() {
                   ))}
                 </Stack>
 
-                <Button
-                  variant="outlined"
-                  component="a"
-                  href="/files/ksrtc-conductor-syllabus.pdf"
-                  download
-                  startIcon={<FileDownloadIcon />}
-                  sx={{ mt: 4, textTransform: 'none', py: 1.2, px: 3, borderRadius: '10px', fontWeight: 800 }}
-                >
-                  Download Syllabus PDF Summary
-                </Button>
+                <Box sx={{ mt: 4, p: 2, borderRadius: '12px', bgcolor: 'action.hover', border: '1px solid', borderColor: 'divider' }}>
+                  <Typography variant="subtitle2" sx={{ fontWeight: 800, mb: 0.5 }}>
+                    Verified Syllabus & Mock Pool Notice
+                  </Typography>
+                  <Typography variant="body2" color="text.secondary">
+                    A verified current KSRTC Conductor syllabus PDF and approved mock question pool are not yet available. Historical reference only: Reserved Conductor (Cat. No. 467/2010). You can still practice General Knowledge, Arithmetic, English, and Malayalam in the topic quiz.
+                  </Typography>
+                </Box>
               </Paper>
             </Box>
           </Stack>

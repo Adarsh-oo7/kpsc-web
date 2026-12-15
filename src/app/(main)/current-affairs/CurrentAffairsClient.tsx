@@ -145,7 +145,7 @@ export default function CurrentAffairsClient() {
         <Typography sx={{ fontSize: '0.8rem', color: '#2563EB', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
           Current Affairs
         </Typography>
-        <Typography variant="h4" sx={{ fontFamily: "'Cabinet Grotesk'", fontWeight: 950, color: 'text.primary', mt: 0.5 }}>
+        <Typography variant="h4" component="h1" sx={{ fontFamily: "'Cabinet Grotesk'", fontWeight: 950, color: 'text.primary', mt: 0.5 }}>
           Today's PSC news
         </Typography>
         <Typography sx={{ color: 'text.secondary', fontSize: '0.9rem', mt: 0.5 }}>
