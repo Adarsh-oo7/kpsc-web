@@ -1,5 +1,6 @@
 'use client';
 
+import { useState } from 'react';
 import useSWR from 'swr';
 import { Box, Typography, Button, Paper, List, ListItem, ListItemText, ListItemAvatar, Avatar, Stack, CircularProgress, Alert } from '@mui/material';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
@@ -16,6 +17,7 @@ export default function ManageRequestsPage() {
     // Use the context's fetcher and the short URL. This will now work correctly.
     const { data: requestsRaw, error, isLoading, mutate } = useSWR('/institute/join-requests/', fetcher);
     const requests = asList(requestsRaw);
+    const [approvingAll, setApprovingAll] = useState(false);
 
     const handleProcessRequest = async (requestId: number, action: 'approve' | 'decline') => {
         try {
@@ -24,6 +26,25 @@ export default function ManageRequestsPage() {
             mutate(); // Refresh the list of requests on success
         } catch (err) {
             alert(`Failed to ${action} request.`);
+        }
+    };
+
+    const handleApproveAll = async () => {
+        if (requests.length === 0 || approvingAll) return;
+        setApprovingAll(true);
+        try {
+            for (let i = 0; i < requests.length; i += 5) {
+                const batch = requests.slice(i, i + 5);
+                await Promise.all(
+                    batch.map((r: any) => apiClient.post(`/institute/join-requests/${r.id}/approve/`))
+                );
+            }
+            await mutate();
+        } catch {
+            alert('Some requests could not be approved. Please try again.');
+            await mutate();
+        } finally {
+            setApprovingAll(false);
         }
     };
 
@@ -42,6 +63,23 @@ export default function ManageRequestsPage() {
             <InstitutePageHeader
                 title="Join requests"
                 subtitle="Students who asked to join this academy from the public Institutes page."
+                action={
+                    requests.length > 0 ? (
+                        <Button
+                            variant="contained"
+                            onClick={handleApproveAll}
+                            disabled={approvingAll}
+                            sx={{
+                                textTransform: 'none',
+                                fontWeight: 800,
+                                borderRadius: '10px',
+                                background: `linear-gradient(135deg, ${GREEN}, ${GREEN_LIGHT})`,
+                            }}
+                        >
+                            {approvingAll ? 'Approving All...' : `Approve All (${requests.length})`}
+                        </Button>
+                    ) : undefined
+                }
             />
             <Paper sx={{ borderRadius: 4, p: 2, bgcolor: 'background.paper' }}>
                 <List>

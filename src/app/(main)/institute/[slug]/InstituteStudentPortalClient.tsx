@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -116,6 +116,7 @@ export default function InstituteStudentPortalClient({ slug, initialInstitute, i
   const [authError, setAuthError] = useState('');
   const [joinStatusMsg, setJoinStatusMsg] = useState('');
   const [joinSubmitting, setJoinSubmitting] = useState(false);
+  const autoRequestedRef = useRef(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [exitModalOpen, setExitModalOpen] = useState(false);
   const [exitingInstitute, setExitingInstitute] = useState(false);
@@ -166,6 +167,30 @@ export default function InstituteStudentPortalClient({ slug, initialInstitute, i
       fetchPortal(false);
     }
   }, [authLoading, user, fetchPortal]);
+
+  // Auto-send join request when a logged-in student (including returning old students) visits the institute link
+  useEffect(() => {
+    if (
+      !authLoading &&
+      user &&
+      inst?.id &&
+      profile?.is_owner !== true &&
+      !profile?.institute &&
+      portalData?.membership_status === 'none' &&
+      !autoRequestedRef.current
+    ) {
+      autoRequestedRef.current = true;
+      apiClient
+        .post('/institute-join-request/', { institute: inst.id })
+        .then(() => {
+          setJoinStatusMsg(`Your request to join ${inst.name} has been sent! Waiting for admin approval.`);
+          return fetchPortal(false);
+        })
+        .catch(() => {
+          // ignore if already requested or approved
+        });
+    }
+  }, [authLoading, user, inst?.id, inst?.name, profile?.is_owner, profile?.institute, portalData?.membership_status, fetchPortal]);
 
   // Compulsory WhatsApp popup for institute students missing a valid phone number
   useEffect(() => {
