@@ -63,6 +63,8 @@ import AssessmentIcon from '@mui/icons-material/Assessment';
 import WhatsAppIcon from '@mui/icons-material/WhatsApp';
 import ShieldIcon from '@mui/icons-material/Shield';
 import WarningAmberIcon from '@mui/icons-material/WarningAmber';
+import HomeIcon from '@mui/icons-material/Home';
+import MenuBookIcon from '@mui/icons-material/MenuBook';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { useAppContext } from '@/context/AppContext';
 import apiClient from '@/lib/apiClient';
@@ -762,6 +764,52 @@ export default function InstituteStudentPortalClient({ slug, initialInstitute, i
             >
               {copiedLink ? 'Link Copied!' : 'Share Portal'}
             </Button>
+            {membershipStatus !== 'member' && (
+              <>
+                <Link href={user ? '/home' : '/'} style={{ textDecoration: 'none', display: 'block', width: '100%' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    fullWidth
+                    startIcon={<HomeIcon sx={{ fontSize: '16px !important' }} />}
+                    sx={{
+                      color: '#fff',
+                      borderColor: 'rgba(255,255,255,0.38)',
+                      textTransform: 'none',
+                      fontWeight: 700,
+                      borderRadius: '10px',
+                      height: 38,
+                      fontSize: { xs: '0.78rem', sm: '0.85rem' },
+                      whiteSpace: 'nowrap',
+                      '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.1)' },
+                    }}
+                  >
+                    KPSC Home
+                  </Button>
+                </Link>
+                <Link href="/exams" style={{ textDecoration: 'none', display: 'block', width: '100%' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    fullWidth
+                    startIcon={<MenuBookIcon sx={{ fontSize: '16px !important' }} />}
+                    sx={{
+                      color: '#fff',
+                      borderColor: 'rgba(255,255,255,0.38)',
+                      textTransform: 'none',
+                      fontWeight: 700,
+                      borderRadius: '10px',
+                      height: 38,
+                      fontSize: { xs: '0.78rem', sm: '0.85rem' },
+                      whiteSpace: 'nowrap',
+                      '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.1)' },
+                    }}
+                  >
+                    KPSC Exams
+                  </Button>
+                </Link>
+              </>
+            )}
             {membershipStatus === 'owner' && (
               <Link href="/institute/dashboard" style={{ textDecoration: 'none', display: 'block', width: '100%' }}>
                 <Button
@@ -1077,6 +1125,52 @@ export default function InstituteStudentPortalClient({ slug, initialInstitute, i
               </Box>
             </Stack>
 
+            {membershipStatus !== 'member' && (
+              <>
+                <Link href={user ? '/home' : '/'} style={{ textDecoration: 'none', display: 'block', width: '100%' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    fullWidth
+                    startIcon={<HomeIcon sx={{ fontSize: '16px !important' }} />}
+                    sx={{
+                      color: '#fff',
+                      borderColor: 'rgba(255,255,255,0.38)',
+                      textTransform: 'none',
+                      fontWeight: 700,
+                      borderRadius: '10px',
+                      height: 38,
+                      fontSize: { xs: '0.78rem', sm: '0.85rem' },
+                      whiteSpace: 'nowrap',
+                      '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.1)' },
+                    }}
+                  >
+                    KPSC Home
+                  </Button>
+                </Link>
+                <Link href="/exams" style={{ textDecoration: 'none', display: 'block', width: '100%' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    fullWidth
+                    startIcon={<MenuBookIcon sx={{ fontSize: '16px !important' }} />}
+                    sx={{
+                      color: '#fff',
+                      borderColor: 'rgba(255,255,255,0.38)',
+                      textTransform: 'none',
+                      fontWeight: 700,
+                      borderRadius: '10px',
+                      height: 38,
+                      fontSize: { xs: '0.78rem', sm: '0.85rem' },
+                      whiteSpace: 'nowrap',
+                      '&:hover': { borderColor: '#fff', bgcolor: 'rgba(255,255,255,0.1)' },
+                    }}
+                  >
+                    KPSC Exams
+                  </Button>
+                </Link>
+              </>
+            )}
             {membershipStatus === 'owner' && (
               <Box sx={{ flexShrink: 0, width: { xs: '100%', sm: 'auto' } }}>
                 <Button
@@ -1132,7 +1226,7 @@ export default function InstituteStudentPortalClient({ slug, initialInstitute, i
             )}
 
             {(membershipStatus === 'none' || membershipStatus === 'pending') && (
-              <Box sx={{ flexShrink: 0, width: { xs: '100%', sm: 'auto' } }}>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1} sx={{ flexShrink: 0, width: { xs: '100%', sm: 'auto' } }}>
                 {membershipStatus === 'none' && (
                   <Button
                     variant="contained"
@@ -1160,7 +1254,27 @@ export default function InstituteStudentPortalClient({ slug, initialInstitute, i
                     Check Approval Status
                   </Button>
                 )}
-              </Box>
+                <Link href="/exams" style={{ textDecoration: 'none' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    startIcon={<MenuBookIcon sx={{ fontSize: '16px !important' }} />}
+                    sx={{ width: { xs: '100%', sm: 'auto' }, textTransform: 'none', fontWeight: 700, borderRadius: '10px' }}
+                  >
+                    KPSC Exams
+                  </Button>
+                </Link>
+                <Link href="/home" style={{ textDecoration: 'none' }}>
+                  <Button
+                    variant="outlined"
+                    size="small"
+                    startIcon={<HomeIcon sx={{ fontSize: '16px !important' }} />}
+                    sx={{ width: { xs: '100%', sm: 'auto' }, textTransform: 'none', fontWeight: 700, borderRadius: '10px' }}
+                  >
+                    Home
+                  </Button>
+                </Link>
+              </Stack>
             )}
           </Stack>
         </Paper>
